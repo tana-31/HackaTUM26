@@ -1,0 +1,9 @@
+node_modules
+.next
+.env.local
+.env
+prisma/dev.db*
+storage/audio/*
+!storage/audio/.gitkeep
+next-env.d.ts
+*.tsbuildinfo

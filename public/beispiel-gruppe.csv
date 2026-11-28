@@ -1,0 +1,4 @@
+firstName,lastInitial,birthMonth,birthYear,homeLanguages,germanSinceYear,consentGiven
+Ben,L,3,2021,de,,true
+Lina,P,8,2021,"pl,de",2023,true
+Noah,R,1,2022,de,,false
