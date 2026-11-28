@@ -15,7 +15,20 @@ export type SkillScale = {
   unit: "points" | "words" | "percent" | "count" | "parts";
 };
 
+/** No data for this skill in the session (e.g. no story answers) – show a gap, never a zero. */
+export function hasData(skill: Skill, m: Metrics): boolean {
+  if (skill === "echo") return true;
+  if (skill === "grammar") return m.grammarErrorRate !== null;
+  if (skill === "storyParts") return m.storyParts !== null;
+  return m.storyAnswered > 0;
+}
+
 export function skillScale(skill: Skill, m: Metrics): SkillScale {
+  const s = rawScale(skill, m);
+  return hasData(skill, m) ? s : { ...s, value: null };
+}
+
+function rawScale(skill: Skill, m: Metrics): SkillScale {
   const b = bandFor(m.ageMonths);
   switch (skill) {
     case "echo": return { value: m.echoScore, max: ECHO_MAX, green: b.echo.green, red: b.echo.red, unit: "points" };

@@ -174,7 +174,7 @@ function ResultCard({ k, lang }: { k: KidOverview; lang: Lang }) {
   const stats = [
     { label: d.echoShort, value: r.echoScore, max: ECHO_MAX },
     { label: d.storiesShort, value: r.storyAnswered, max: STORY_MAX },
-    { label: d.wordsShort, value: r.wordVariety },
+    { label: d.wordsShort, value: r.storyAnswered ? r.wordVariety : "–" },
   ];
   return (
     <Link href={`/child/${k.id}?new=${r.sessionId}`}

@@ -4,13 +4,14 @@
   "private": true,
   "scripts": {
     "dev": "next dev -H 0.0.0.0",
-    "build": "next build",
+    "build": "prisma generate && next build",
     "start": "next start -H 0.0.0.0",
     "setup": "prisma db push && npm run seed",
     "seed": "tsx prisma/seed.ts",
     "gen:audio": "tsx scripts/gen-audio.ts",
     "check:seed": "tsx scripts/check-seed.ts",
-    "gen:stories": "tsx scripts/gen-stories.ts"
+    "gen:stories": "tsx scripts/gen-stories.ts",
+    "postinstall": "prisma generate"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

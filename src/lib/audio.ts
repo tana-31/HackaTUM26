@@ -3,7 +3,8 @@ import path from "path";
 import { prisma } from "@/lib/db";
 import { env } from "@/lib/env";
 
-export const AUDIO_DIR = path.join(process.cwd(), "storage", "audio");
+// Vercel: only /tmp is writable.
+export const AUDIO_DIR = process.env.VERCEL ? "/tmp/plappi-audio" : path.join(process.cwd(), "storage", "audio");
 
 async function remove(ids: { id: string; audioPath: string | null }[]) {
   for (const r of ids) {

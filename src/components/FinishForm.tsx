@@ -28,8 +28,10 @@ export function FinishForm(p: Props) {
 
   useEffect(() => {
     const id = setTimeout(() => setPlappi("idle"), 2200);
+    // warm up the result page while the teacher writes notes, so the switch is instant
+    router.prefetch(`/child/${p.childId}?new=${p.sessionId}`);
     return () => clearTimeout(id);
-  }, []);
+  }, [router, p.childId, p.sessionId]);
 
   const toggle = (k: string) => setNotes((n) => (n.includes(k) ? n.filter((x) => x !== k) : [...n.filter((x) => k === "fine" ? false : x !== "fine"), k]));
   const addQuick = (q: string) => {
@@ -42,7 +44,7 @@ export function FinishForm(p: Props) {
     setPhase("saving");
     setStep(0);
     setPlappi("thinking");
-    const ticker = setInterval(() => setStep((s) => Math.min(2, s + 1)), 380);
+    const ticker = setInterval(() => setStep((s) => Math.min(2, s + 1)), 260);
     try {
       const started = performance.now();
       const res = await fetch(`/api/sessions/${p.sessionId}/finish`, {
@@ -50,7 +52,7 @@ export function FinishForm(p: Props) {
       });
       if (!res.ok) throw new Error(`finish ${res.status}`);
       // let the three steps read as a flow, but never hold the teacher back for long
-      const wait = Math.max(0, 900 - (performance.now() - started));
+      const wait = Math.max(0, 700 - (performance.now() - started));
       await new Promise((r) => setTimeout(r, wait));
       clearInterval(ticker);
       setStep(3);

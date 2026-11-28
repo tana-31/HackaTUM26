@@ -32,7 +32,7 @@ export function SessionResultCard({ lang, fresh, sessionNumber, date, excluded, 
   const stats = [
     { label: d.echoShort, value: String(m.echoScore), suffix: `/${ECHO_MAX}`, hint: d.expectedFrom(String(b.echo.green)), light: lights.echo },
     { label: d.storiesShort, value: String(m.storyAnswered), suffix: `/${storyMax}`, hint: m.noAnswerCount ? d.noAnswers(m.noAnswerCount) : "", light: m.storyAnswered >= storyMax - 1 ? "green" : "none" },
-    { label: d.wordsShort, value: String(m.wordVariety), suffix: "", hint: bilingual ? "🌍" : d.expectedFrom(String(b.wordVariety.green)), light: lights.wordVariety },
+    { label: d.wordsShort, value: m.storyAnswered ? String(m.wordVariety) : "–", suffix: "", hint: bilingual ? "🌍" : d.expectedFrom(String(b.wordVariety.green)), light: lights.wordVariety },
     { label: d.sentenceLenShort, value: m.sentenceLength === null ? "–" : fmtNum(m.sentenceLength, lang), suffix: "", hint: d.expectedFrom(fmtNum(b.sentenceLength.green, lang)), light: lights.sentenceLength },
   ];
 
